@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Diagram Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Network Diagram Visualizer</h1>
+
+        <button id="toggleOptionsButton" class="toggle-button">Hide Options ▲</button>
+
+        <div id="optionsPanel" class="options-panel">
+        <div class="controls">
+            <label style="font-size: 14px; color: #2c3e50;">Network CSV:</label>
+            <input type="file" id="csvFileInput" accept=".csv">
+            <label style="font-size: 14px; color: #2c3e50; margin-left: 15px;">Positions CSV (optional):</label>
+            <input type="file" id="positionsFileInput" accept=".csv">
+        </div>
+
+        <div class="controls">
+            <label class="checkbox-label">
+                <input type="checkbox" id="invertQuality">
+                Invert Quality (lower = stronger)
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" id="autoScale" checked>
+                Auto-scale (use actual quality range)
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" id="logScale">
+                Logarithmic scale
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" id="swapXY">
+                Swap X/Y coordinates
+            </label>
+        </div>
+
+        <div class="legend">
+            <h3>Connection Quality Legend:</h3>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #2ecc71;"></div>
+                <span>Excellent (90-100)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #3498db;"></div>
+                <span>Good (70-89)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #f39c12;"></div>
+                <span>Fair (50-69)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #e74c3c;"></div>
+                <span>Poor (0-49)</span>
+            </div>
+
+            <h3 style="margin-top: 15px;">Node Type Legend:</h3>
+            <div class="legend-item">
+                <div class="legend-circle" style="background-color: #3498db;"></div>
+                <span>Source Nodes</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-circle" style="background-color: #e67e22;"></div>
+                <span>Target Nodes</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-circle" style="background-color: #9b59b6;"></div>
+                <span>Both Source & Target</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-circle" style="background-color: #e74c3c;"></div>
+                <span>Position Only (not in network)</span>
+            </div>
+        </div>
+        </div>
+
+        <canvas id="networkCanvas"></canvas>
+
+        <div id="tooltip" class="tooltip"></div>
+    </div>
+
+    <script src="networkDiagram.js"></script>
+</body>
+</html>
